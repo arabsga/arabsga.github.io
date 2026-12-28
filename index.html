@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دليل عرب جورجيا</title>
+<meta name="claude:search" content="A bilingual Arabic and English community directory of tradespeople and businesses for the Arab community in the US state of Georgia. Visitors search by trade and city, business owners send a registration to the admins through WhatsApp, and anyone can write a service request to post in the group. Deep teal and white page with a language switch, like a local yellow pages or a Thumbtack-style request board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#eef2f2);--mut:light-dark(#55606a,#a7b4b6);--teal:#0b5d63;--deep:#073f43;--lime:#e6f5c8;--coral:#ff6f59;--card:light-dark(#f3f7f7,#152225);--line:light-dark(#d9e3e4,#26383b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}
+.wrap{max-width:1240px;margin:auto;padding:0 18px}
+input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:10px;border:0;background:var(--coral);color:#1a0d0a;font-weight:700;text-decoration:none;cursor:pointer;text-align:center}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--teal);color:#fff}
+.top{padding-block:30px 26px;display:grid;gap:18px}
+.lang{justify-self:end;background:#fff;color:var(--deep);border:0;border-radius:999px;padding:8px 18px;min-height:44px;font-weight:700;cursor:pointer}
+.top h1{font-size:clamp(32px,6vw,50px);font-weight:700}
+.top p{margin:0;max-width:62ch;color:var(--lime)}
+.top p.free{justify-self:start;background:var(--lime);color:var(--deep);font-weight:700;border-radius:14px;padding:8px 16px}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+nav .join{background:var(--coral);color:#1a0d0a;font-weight:700;border-radius:999px;padding:8px 18px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+nav button{color:#fff;background:transparent;border:1px solid #ffffff55;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.find{background:var(--deep);padding:20px 0 24px}
+.bar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:10px}
+.bar input,.bar select{background:#fff;color:#14161a;border:0}
+@media(max-width:700px){.bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bar input{grid-column:1/-1}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-top:14px;scrollbar-width:none}
+.chips button{flex:none;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid #ffffff44;background:transparent;color:#fff;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--lime);color:var(--deep);border-color:var(--lime);font-weight:700}
+</style>
+<header>
+  <div class="wrap top">
+    <button class="lang" id="lang" type="button">English</button>
+    <h1 id="h1">العرب في جورجيا<br>دليل المهن والأعمال والخدمات</h1>
+    <p data-i="intro">كل صاحب مهنة أو مصلحة من الجالية بمكان واحد. دوّر على اللي تحتاجه، أو سجّل مصلحتك، أو انشر طلب خدمة بالكروب.</p>
+    <p class="free" data-i="free">✓ مجاني بالكامل: البحث، وتسجيل النشاط، وطلب الخدمة</p>
+    <nav><button type="button" data-go="dalil" data-i="nDir">الدليل</button><button type="button" data-go="tasjeel" data-i="nReg">سجّل مصلحتك</button><button type="button" data-go="talab" data-i="nReq">اطلب خدمة</button><button type="button" data-go="qawaneen" data-i="nRules">القوانين</button><a class="join" href="https://chat.whatsapp.com/JwkvU6pxtIs2WjBBB1XxSf?mode=gi_t" data-i="join">انضم إلى المجموعة</a></nav>
+  </div>
+  <div class="find" id="dalil">
+    <div class="wrap">
+      <div class="bar">
+        <input id="q" type="search" data-p="search" placeholder="ابحث: سباك، محامي، تصليح سيارات..." aria-label="search">
+        <select id="fTrade" aria-label="trade"></select>
+        <select id="fArea" aria-label="area"></select>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.res{padding-block:26px 40px}
+.count{color:var(--mut);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.pro{background:var(--card);border-radius:14px;padding:18px;display:grid;gap:8px;align-content:start}
+.pro h3{font-size:20px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:2px 12px;font-size:14px}
+.meta{color:var(--mut);font-size:15px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.acts a{flex:1 1 100px}
+.empty{background:var(--card);border-radius:16px;padding:30px;text-align:center;grid-column:1/-1}
+.empty h3{font-size:24px;margin-bottom:8px}
+</style>
+<main class="wrap res">
+  <p class="count" id="count"></p>
+  <div class="grid" id="list"></div>
+</main>
+
+<style>
+.band{background:var(--card);padding:44px 0}
+.band.alt{background:var(--bg)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.band h2{font-size:clamp(28px,4.5vw,40px);margin-bottom:12px}
+.band p{color:var(--mut);margin:0 0 10px}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+form .full{grid-column:1/-1}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
+.tchk{display:flex;flex-wrap:wrap;gap:8px}.chk{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:42px;font-weight:400;cursor:pointer;background:var(--bg)}
+.chk input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--teal)}.chk:has(input:checked){border-color:var(--teal);background:var(--teal);color:#fff}
+.terr{color:var(--coral);font-weight:600}
+.out{grid-column:1/-1;display:none;gap:10px}
+.out.on{display:grid}
+.saved{margin:0;padding:12px 14px;border-radius:10px;background:var(--teal);color:#fff;font-weight:600}.saved.bad{background:var(--coral);color:#1a0d0a}
+.out pre{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:14px;margin:0;font:inherit;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 150px}
+.steps{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:start}
+.steps b{width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="tasjeel">
+  <div class="wrap two">
+    <div>
+      <h2 data-i="regH">سجّل مصلحتك بالدليل</h2>
+      <p data-i="regP">التسجيل مجاني لكل أبناء الجالية. املأ المعلومات، واضغط زر الإرسال، والرسالة توصل للمشرف بالواتساب.</p>
+      <ol class="steps">
+        <li><b>1</b><span data-i="s1">تملأ المعلومات هنا</span></li>
+        <li><b>2</b><span data-i="s2">تنبعث للمشرف بالواتساب</span></li>
+        <li><b>3</b><span data-i="s3">بعد التأكد تنضاف للدليل وتنعلن بالكروب</span></li>
+      </ol>
+    </div>
+    <form id="regForm">
+      <label class="full"><span data-i="fName">اسم المصلحة أو الشخص</span><input id="rName" required></label>
+      <fieldset class="full tset"><legend data-i="fTradeM">المهن (اختر واحدة أو أكثر)</legend><div class="tchk" id="rTrades"></div><small class="terr" id="rTradeErr" hidden data-i="tradeErr">اختر مهنة واحدة على الأقل.</small></fieldset>
+      <label><span data-i="fArea">المنطقة</span><select id="rArea" required></select></label>
+      <label><span data-i="fPhone">رقم الهاتف أو الواتساب</span><input id="rPhone" type="tel" inputmode="tel" required></label>
+      <label><span data-i="fLangs">اللغات</span><input id="rLangs" data-p="pLangs" placeholder="عربي، إنكليزي، كردي..."></label>
+      <label class="full"><span data-i="fLic">رخصة أو تأمين (إن وجد)</span><input id="rLic" data-p="pLic" placeholder="مثلاً: مرخص ومؤمن بولاية جورجيا"></label>
+      <label class="full"><span data-i="fWeb">الموقع أو صفحة السوشيال (إن وجد)</span><input id="rWeb" type="url" inputmode="url" dir="ltr" placeholder="https://"></label>
+      <label class="full"><span data-i="fNote">شنو تقدم بالضبط؟</span><textarea id="rNote" data-p="pNote" placeholder="الخدمات، أوقات الدوام، المناطق اللي تغطيها، خصم لأبناء الجالية..."></textarea></label>
+      <button class="btn full" type="submit" data-i="regBtn2" id="regSubmit">سجّل نشاطي</button>
+      <div class="out" id="regOut">
+        <p class="saved" id="regStatus" role="status"></p>
+        <p data-i="alsoWa" style="margin:0">ولإعلام المشرف مباشرة، يمكنك أيضاً إرسال الرسالة عبر واتساب:</p>
+        <pre id="regText"></pre>
+        <div class="row" id="regSend"></div>
+        <button class="btn ghost" type="button" id="regCopy" data-i="copy">انسخ النص</button>
+        <p data-i="joinP" style="margin:6px 0 0">بعد إرسال التسجيل، انضم إلى مجموعتنا على واتساب:</p>
+        <a class="btn ghost" href="https://chat.whatsapp.com/JwkvU6pxtIs2WjBBB1XxSf?mode=gi_t" data-i="join">انضم إلى المجموعة</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="band alt" id="talab">
+  <div class="wrap two">
+    <div>
+      <h2 data-i="reqH">تحتاج خدمة؟ اطلبها</h2>
+      <p data-i="reqP">اكتب شنو تحتاج، والرسالة تطلع مرتبة حتى تنشرها بكروب الخدمات. أصحاب المهنة بالكروب يردون عليك مباشرة.</p>
+      <p data-i="reqP2">إذا تعرف شخص بالدليل، تواصل وياه رأساً من بطاقته فوك.</p>
+    </div>
+    <form id="reqForm">
+      <label><span data-i="qNeed">شنو تحتاج؟</span><select id="qTrade" required></select></label>
+      <label><span data-i="fArea">المنطقة</span><select id="qArea" required></select></label>
+      <label><span data-i="qWhenL">متى؟</span><select id="qWhen"></select></label>
+      <label><span data-i="qPhoneL">رقمك للتواصل</span><input id="qPhone" type="tel" inputmode="tel"></label>
+      <label class="full"><span data-i="qDet">التفاصيل</span><textarea id="qNote" required data-p="pReq" placeholder="مثلاً: تسريب مي تحت مغسلة المطبخ، أريد أحد يشوفه ويعطيني سعر."></textarea></label>
+      <button class="btn full" type="submit" data-i="reqBtn">جهّز الطلب</button>
+      <div class="out" id="reqOut">
+        <pre id="reqText"></pre>
+        <div class="row"><a class="btn" id="reqWa" href="#" data-i="post">انشره بالواتساب</a><button class="btn ghost" type="button" id="reqCopy" data-i="copy">انسخ النص</button></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+.rules{background:var(--teal);color:#fff;padding:44px 0}
+.rules h2{font-size:clamp(28px,4.5vw,40px);margin-bottom:18px}
+.rl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;padding:0;margin:0;list-style:none}
+.rl li{border-top:2px solid var(--lime);padding-top:10px}
+.rl b{display:block;font-size:18px}
+.rules small{display:block;margin-top:24px;color:var(--lime);font-size:14px}
+footer{padding-block:20px;color:var(--mut);font-size:14px}
+</style>
+<section class="rules" id="qawaneen">
+  <div class="wrap">
+    <h2 data-i="rulesH">قوانين الكروب</h2>
+    <ul class="rl" id="rules"></ul>
+    <p style="margin:24px 0 0"><a class="btn" href="https://chat.whatsapp.com/JwkvU6pxtIs2WjBBB1XxSf?mode=gi_t" data-i="join">انضم إلى المجموعة</a></p>
+    <small data-i="disc">الدليل للتعريف فقط. الكروب ومشرفيه غير مسؤولين عن أي تعامل أو اتفاق بين الأعضاء. تأكد من الرخصة والتأمين واتفق على السعر كتابياً قبل الشغل.</small>
+  </div>
+</section>
+<footer class="wrap" data-i="foot">يشرف على الكروب والدليل مشرفان فقط. للإضافة أو التعديل أو الحذف تواصل وياهم بالخاص.</footer>
+
+<script>
+{
+// ===== المشرفين: الرسائل توصل لهذه الأرقام =====
+const ADMINS=[
+  {ar:"علي سعيد",en:"Ali Saied",phone:"14704242054"},
+  {ar:"حسن النعيمي",en:"Hassan Al-Nuaimi",phone:"17702356743"}
+];
+
+// ===== بيانات الدليل: كل مصلحة سطر. تنضاف بعد موافقة المشرفين =====
+// ===== الجدول: التسجيلات تنحفظ هنا، والأنشطة الموافق عليها تنقرا منه =====
+const API="https://script.google.com/macros/s/AKfycbzo1fPK9weZRaufuhTcD37IE8FLdxUEZxfilKrFAHOaN_Zu1yw_hgFsOV8-zzd0GwtPHw/exec";
+
+const PROS=[
+  {name:"Enkidu Wellness — علي سعيد",name_en:"Enkidu Wellness — Ali Saied",trade:"sport",area:"Alpharetta",phone:"+1 678-567-3284",web:"https://enkiduwellness.com",
+   langs:{ar:"عربي، إنكليزي",en:"Arabic, English"},
+   lic:{ar:"معتمد من NASM ومؤمَّن",en:"NASM certified, insured"},
+   note:{ar:"مدرّب شخصي وأخصائي تغذية. تدريب في منزلك أو في النادي أو عبر الإنترنت، مع خطط غذائية مخصّصة لكل شخص. استشارة مجانية مدتها 15 دقيقة.",en:"Personal trainer and nutrition specialist. Training at your home, your gym or online, with nutrition plans built for each person. Free 15-minute consultation."}}
+];
+
+const TRADES=[["cars","سيارات: تصليح وميكانيك","Auto repair"],["plumb","سباكة","Plumbing"],["elec","كهرباء","Electrical"],["hvac","تكييف وتدفئة","HVAC"],["build","بناء وصبغ وترميم","Construction & painting"],["clean","تنظيف","Cleaning"],["move","نقل وأثاث","Moving & furniture"],["law","محاماة وهجرة","Legal & immigration"],["tax","ضرائب ومحاسبة","Tax & accounting"],["ins","تأمين","Insurance"],["real","عقارات","Real estate"],["health","أطباء وعيادات: طب عام وعائلة","Doctors & clinics: general & family"],["dent","طب الأسنان","Dentists"],["peds","طب الأطفال","Pediatrics"],["obgyn","نسائية وتوليد","OB-GYN & women's health"],["spec","أطباء اختصاص","Medical specialists"],["eye","عيون وبصريات","Eye care & optometry"],["physio","علاج طبيعي","Physical therapy"],["mental","صحة نفسية واستشارات","Mental health & counseling"],["nurse","تمريض ورعاية منزلية","Nursing & home care"],["lab","مختبرات وأشعة","Labs & imaging"],["food","مطاعم وأكل وحلويات","Restaurants & food"],["beauty","حلاقة وتجميل","Barber & beauty"],["trans","ترجمة ومعاملات","Translation & paperwork"],["edu","دروس وتعليم","Tutoring & education"],["photo","تصوير ومناسبات","Photography & events"],["tech","كمبيوتر وموبايل","Computers & phones"],["sport","رياضة وتدريب","Fitness & training"],["other","أخرى","Other"]];
+const CHIPS=["","health","dent","cars","plumb","elec","hvac","law","tax","food","real","sport","trans"];
+const AREAS=["Atlanta","Clarkston","Decatur","Stone Mountain","Tucker","Doraville","Norcross","Duluth","Lawrenceville","Marietta","Smyrna","Kennesaw","Alpharetta","Roswell","Sandy Springs","Dunwoody","Johns Creek","Cumming","Savannah","Augusta","Athens","Macon","Columbus","other"];
+const WHEN=[["في أقرب وقت","As soon as possible"],["اليوم","Today"],["خلال هذا الأسبوع","This week"],["غير مستعجل","No rush"]];
+const RULES=[[["احترام الجميع","لا سياسة ولا طائفية ولا إساءة. المجموعة لجميع العرب."],["Respect everyone","No politics, sectarianism or insults. The group is for all Arabs."]],[["لا رسائل مزعجة ولا روابط مشبوهة","تُحذف الروابط والرسائل المكررة، ويُزال من يكررها."],["No spam or suspicious links","Repeated messages or links are deleted; repeat offenders are removed."]],[["معلومات صحيحة","سجّل في الدليل باسمك الحقيقي ورقمك الحقيقي."],["Real information","Register with your real name and real number."]],[["تقييم صادق","إذا تعاملت مع أحد، فشارك تجربتك ليستفيد غيرك."],["Honest feedback","If you worked with someone, share your experience to help others."]],[["الإدارة لمشرفَين اثنين","مشرفان فقط يضيفان إلى الدليل ويحذفان ويعدّلان الإعدادات."],["Two admins only","Only two admins add to the directory, remove entries and change settings."]]];
+
+const T={
+ar:{h1:"العرب في جورجيا<br>دليل المهن والأعمال والخدمات",intro:"أصحاب المهن والأعمال ومقدّمو الخدمات من أبناء الجالية العربية في مكان واحد، لخدمة الجالية وجميع سكان ولاية جورجيا. ابحث عمّا تحتاجه، أو سجّل نشاطك أو خدمتك، أو انشر طلب خدمة في المجموعة.",nDir:"الدليل",nReg:"سجّل نشاطك",nReq:"اطلب خدمة",nRules:"القواعد",search:"ابحث: طبيب، سبّاك، محامٍ، تصليح سيارات...",allT:"جميع المهن",allA:"جميع المناطق",all:"الكل",pick:"اختر",other:"أخرى",regH:"سجّل نشاطك أو خدمتك في الدليل",regP:"التسجيل مجاني لجميع أبناء الجالية. املأ بياناتك واضغط «سجّل نشاطي»، فيُحفظ تسجيلك ويظهر في الدليل بعد موافقة المشرفين.",s1:"املأ بياناتك هنا",s2:"يُحفظ تلقائياً ويصل إشعار إلى المشرفين",s3:"بعد التحقق تُضاف إلى الدليل ويُعلن عنها في المجموعة",fName:"اسم النشاط أو الخدمة أو الشخص",fTrade:"المهنة",fTradeM:"المهن (اختر واحدة أو أكثر)",saving:"جارٍ حفظ التسجيل...",free:"✓ مجاني بالكامل: البحث، وتسجيل النشاط، وطلب الخدمة",loadingMore:" · جارٍ تحميل بقية الأنشطة...",saved:"✓ تم حفظ تسجيلك. سيظهر نشاطك في الدليل بعد موافقة المشرفين.",saveFail:"تعذّر الحفظ الآن. أرسل الرسالة إلى المشرف عبر واتساب.",alsoWa:"ولإعلام المشرف مباشرة، يمكنك أيضاً إرسال الرسالة عبر واتساب:",regBtn2:"سجّل نشاطي",tradeErr:"اختر مهنة واحدة على الأقل.",fArea:"المنطقة",fPhone:"رقم الهاتف أو واتساب",fLangs:"اللغات",pLangs:"العربية، الإنجليزية، الكردية...",fLic:"الترخيص أو التأمين (إن وُجد)",pLic:"مثال: مرخّص ومؤمَّن في ولاية جورجيا",fWeb:"الموقع الإلكتروني أو صفحة التواصل (إن وُجدت)",fNote:"ما الخدمات التي تقدّمها؟",pNote:"الخدمات، ساعات العمل، المناطق التي تغطيها، خصم لأبناء الجالية...",regBtn:"جهّز رسالة التسجيل",sendTo:"أرسل إلى ",copy:"انسخ النص",copied:"تم النسخ ✓",copyFail:"حدّد النص وانسخه",reqH:"تحتاج إلى خدمة؟ اطلبها",reqP:"طلب الخدمة مجاني. اكتب ما تحتاجه لتحصل على رسالة منظّمة تنشرها في مجموعة الخدمات، ويتواصل معك أصحاب المهنة مباشرة.",reqP2:"إذا وجدت من تحتاجه في الدليل، فتواصل معه مباشرة من بطاقته في الأعلى.",qNeed:"ما الخدمة التي تحتاجها؟",qWhenL:"متى؟",qPhoneL:"رقمك للتواصل",qDet:"التفاصيل",pReq:"مثال: تسرّب ماء تحت مغسلة المطبخ، أحتاج من يعاينه ويعطيني سعرًا.",reqBtn:"جهّز الطلب",post:"انشره عبر واتساب",rulesH:"قواعد المجموعة",disc:"هذا الدليل للتعريف فقط، والمجموعة ومشرفوها غير مسؤولين عن أي تعامل أو اتفاق بين الأعضاء. تحقّق من الترخيص والتأمين، واتفق على السعر كتابيًا قبل بدء العمل.",foot:"الدليل مجاني بالكامل ولا يتقاضى أي رسوم من أحد. يدير المجموعة والدليل مشرفان اثنان فقط. للإضافة أو التعديل أو الحذف تواصل معهما على الخاص.",of:" من ",inDir:" في الدليل",emptyH:"الدليل في بدايته",emptyP:"كن أول نشاط يُضاف إليه. سجّل من القسم أدناه.",noneH:"لا توجد نتائج",noneP:"جرّب منطقة أخرى، أو انشر طلبك مجاناً في المجموعة ليتواصل معك أصحاب المهنة.",wa:"واتساب",call:"اتصال",web:"الموقع",join:"انضم إلى المجموعة",joinP:"بعد إرسال التسجيل، انضم إلى مجموعتنا على واتساب:",
+ mReg:"طلب تسجيل في دليل العرب في جورجيا",mName:"الاسم أو النشاط: ",mTrade:"المهن: ",mArea:"المنطقة: ",mPhone:"الرقم: ",mLangs:"اللغات: ",mLic:"الترخيص أو التأمين: ",mWeb:"الموقع: ",mNote:"الخدمات: ",mReq:"طلب خدمة",mNeed:"أحتاج إلى: ",mWhen:"الموعد: ",mDet:"التفاصيل: ",mCon:"للتواصل: ",mEnd:"أرجو ممّن يعمل في هذا المجال التواصل معي على الخاص، وشكرًا."},
+en:{h1:"Arabs of Georgia<br>Business & services directory",intro:"Arab-owned businesses, tradespeople and service providers in one place, serving our community and everyone in Georgia. Find what you need, list your business or service, or post a service request to the group.",nDir:"Directory",nReg:"List your business",nReq:"Request a service",nRules:"Rules",search:"Search: doctor, plumber, lawyer, auto repair...",allT:"All trades",allA:"All areas",all:"All",pick:"Choose",other:"Other",regH:"List your business or service",regP:"Listing is free for everyone in the community. Fill in your details and press Register; your listing is saved and appears once the admins approve it.",s1:"Fill in your details here",s2:"It's saved automatically and the admins are notified",s3:"Once checked, you're added and announced in the group",fName:"Business, service or person name",fTrade:"Trade",fTradeM:"Trades (choose one or more)",saving:"Saving your registration...",free:"✓ Completely free: searching, listing your business and requesting services",loadingMore:" · Loading more listings...",saved:"✓ Your registration is saved. Your business will appear in the directory once the admins approve it.",saveFail:"Couldn't save right now. Please send the message to an admin on WhatsApp.",alsoWa:"To let an admin know directly, you can also send the message on WhatsApp:",regBtn2:"Register my business",tradeErr:"Choose at least one trade.",fArea:"Area",fPhone:"Phone or WhatsApp",fLangs:"Languages",pLangs:"Arabic, English, Kurdish...",fLic:"License or insurance (if any)",pLic:"e.g. Licensed and insured in Georgia",fWeb:"Website or social page (if any)",fNote:"What exactly do you offer?",pNote:"Services, hours, areas you cover, community discount...",regBtn:"Prepare registration message",sendTo:"Send to ",copy:"Copy text",copied:"Copied ✓",copyFail:"Select the text and copy it",reqH:"Need a service? Ask for it",reqP:"Requesting a service is free. Write what you need and get a tidy message to post in the services group. People in that trade reply to you directly.",reqP2:"If you know someone in the directory, contact them from their card above.",qNeed:"What do you need?",qWhenL:"When?",qPhoneL:"Your contact number",qDet:"Details",pReq:"e.g. Water leak under the kitchen sink, need someone to look and quote.",reqBtn:"Prepare request",post:"Post on WhatsApp",rulesH:"Group rules",disc:"This directory is for introductions only. The group and its admins are not responsible for any deal between members. Check license and insurance and agree on price in writing before work starts.",foot:"The directory is completely free; no fees are charged to anyone. The group and directory are run by two admins only. Contact them privately to add, edit or remove a listing.",of:" of ",inDir:" in the directory",emptyH:"The directory is just starting",emptyP:"Be the first business listed. Register in the section below.",noneH:"No results",noneP:"Try another area, or post your request in the group and people in that trade will reply.",wa:"WhatsApp",call:"Call",web:"Website",join:"Join the group",joinP:"After sending your registration, join our WhatsApp group:",
+ mReg:"Registration — Arabs of Georgia directory",mName:"Name/Business: ",mTrade:"Trades: ",mArea:"Area: ",mPhone:"Phone: ",mLangs:"Languages: ",mLic:"License/Insurance: ",mWeb:"Website: ",mNote:"Services: ",mReq:"Service request",mNeed:"I need: ",mWhen:"When: ",mDet:"Details: ",mCon:"Contact: ",mEnd:"If this is your line of work, please message me privately. Thank you"}
+};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let L=location.hash==="#en"?"en":"ar";
+try{if(location.hash!=="#ar"&&location.hash!=="#en"&&localStorage.getItem("dalil-lang")==="en")L="en"}catch{}
+const t=k=>T[L][k];
+const tradeName=k=>{const r=TRADES.find(x=>x[0]===k);return r?(L==="en"?r[2]:r[1]):k};
+const areaName=a=>a==="other"?t("other"):a;
+const pick=o=>o&&typeof o==="object"?(o[L]||o.ar||""):(o||"");
+const tradesOf=p=>[].concat(p.trade||[]);
+const digits=p=>String(p||"").replace(/\D/g,"");
+
+function fill(sel,items,first){const cur=$(sel).value;$(sel).innerHTML=(first?`<option value="">${esc(first)}</option>`:`<option value="" disabled ${cur?"":"selected"}>${esc(t("pick"))}</option>`)+items.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join("");if(cur)$(sel).value=cur}
+
+function applyLang(){
+  document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
+  document.title=L==="ar"?"دليل عرب جورجيا":"Arabs of Georgia directory";
+  $("h1").innerHTML=t("h1");
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+  document.querySelectorAll("[data-p]").forEach(e=>e.placeholder=t(e.dataset.p));
+  $("lang").textContent=L==="ar"?"English":"العربية";
+  const tr=TRADES.map(r=>[r[0],L==="en"?r[2]:r[1]]),ar=AREAS.map(a=>[a,areaName(a)]);
+  fill("fTrade",tr,t("allT"));fill("fArea",ar,t("allA"));
+  fill("qTrade",tr);
+  const was=new Set([...document.querySelectorAll("#rTrades input:checked")].map(x=>x.value));
+  $("rTrades").innerHTML=TRADES.map(r=>`<label class="chk"><input type="checkbox" id="rt-${r[0]}" value="${r[0]}"${was.has(r[0])?" checked":""}>${esc(L==="en"?r[2]:r[1])}</label>`).join("");["rArea","qArea"].forEach(i=>fill(i,ar));
+  fill("qWhen",WHEN.map(w=>[w[0],L==="en"?w[1]:w[0]]),null);if(!$("qWhen").value)$("qWhen").selectedIndex=1;
+  $("rules").innerHTML=RULES.map(r=>{const[x,d]=r[L==="ar"?0:1];return `<li><b>${esc(x)}</b>${esc(d)}</li>`}).join("");
+  $("regOut").classList.remove("on");$("reqOut").classList.remove("on");
+  draw();
+}
+$("lang").addEventListener("click",()=>{L=L==="ar"?"en":"ar";try{localStorage.setItem("dalil-lang",L)}catch{}applyLang()});
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>$(b.dataset.go).scrollIntoView({behavior:"smooth"})));
+
+function draw(){
+  const cur=$("fTrade").value;
+  $("chips").innerHTML=CHIPS.map(c=>`<button type="button" data-t="${c}" aria-pressed="${c===cur}">${esc(c?tradeName(c):t("all"))}</button>`).join("");
+  const q=$("q").value.trim().toLowerCase(),a=$("fArea").value;
+  const rows=PROS.filter(p=>(!cur||tradesOf(p).includes(cur))&&(!a||p.area===a)&&(!q||[p.name,p.name_en,tradesOf(p).map(tradeName).join(" "),p.area,pick(p.note),pick(p.langs),p.note?.ar,p.note?.en].join(" ").toLowerCase().includes(q)));
+  $("count").textContent=(PROS.length?rows.length+t("of")+PROS.length+t("inDir"):"")+(loading?t("loadingMore"):"");
+  if(!PROS.length){$("list").innerHTML=`<div class="empty"><h3>${esc(t("emptyH"))}</h3><p>${esc(t("emptyP"))}</p></div>`;return}
+  if(!rows.length){$("list").innerHTML=`<div class="empty"><h3>${esc(t("noneH"))}</h3><p>${esc(t("noneP"))}</p></div>`;return}
+  $("list").innerHTML=rows.map(p=>{const d=digits(p.phone),meta=[areaName(p.area),pick(p.langs),pick(p.lic)].filter(Boolean).map(esc).join(" · ");
+    return `<article class="pro"><span class="tags">${tradesOf(p).map(k=>`<span class="tag">${esc(tradeName(k))}</span>`).join(" ")}</span><h3>${esc(L==="en"&&p.name_en?p.name_en:p.name)}</h3><div class="meta">${meta}</div>${p.note?`<div>${esc(pick(p.note))}</div>`:""}<div class="meta" dir="ltr">${esc(p.phone)}</div><div class="acts">${d?`<a class="btn" href="https://wa.me/${d}">${esc(t("wa"))}</a><a class="btn ghost" href="tel:+${d}">${esc(t("call"))}</a>`:""}${/^https:\/\//.test(p.web||"")?`<a class="btn ghost" href="${esc(p.web)}">${esc(t("web"))}</a>`:""}</div></article>`}).join("");
+}
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("fTrade").value=b.dataset.t;draw()});
+["q","fTrade","fArea"].forEach(i=>$(i).addEventListener("input",draw));
+
+const iso=x=>"\u2066"+x+"\u2069";
+const wa=(num,txt)=>"https://wa.me/"+(num||"")+"?text="+encodeURIComponent(txt);
+let lastSent="",loading=true;
+async function save(d){
+  const st=$("regStatus"),key=JSON.stringify(d);
+  if(key===lastSent){return}
+  st.className="saved";st.textContent=t("saving");
+  try{
+    await fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:key});
+    lastSent=key;st.textContent=t("saved");
+  }catch(err){st.className="saved bad";st.textContent=t("saveFail")}
+}
+async function load(){
+  try{
+    const r=await fetch(API);if(!r.ok)return;
+    const rows=await r.json();if(!Array.isArray(rows))return;
+    rows.forEach(x=>{if(x&&x.name&&!PROS.some(p=>p.name===x.name&&digits(p.phone)===digits(x.phone)))PROS.push({name:String(x.name),trade:(x.trade||[]).map(String),area:String(x.area||""),phone:String(x.phone||""),langs:String(x.langs||""),lic:String(x.lic||""),web:String(x.web||""),note:String(x.note||"")})});
+    draw();
+  }catch(err){}
+  loading=false;draw();
+}
+$("regForm").addEventListener("submit",e=>{e.preventDefault();
+  const picked=[...document.querySelectorAll("#rTrades input:checked")].map(x=>x.value);
+  $("rTradeErr").hidden=picked.length>0;
+  if(!picked.length){$("rTrades").scrollIntoView({block:"center"});return}
+  const v=i=>$(i).value.trim();
+  const txt=[t("mReg"),t("mName")+v("rName"),t("mTrade")+picked.map(tradeName).join(L==="en"?", ":"، "),t("mArea")+areaName(v("rArea")),t("mPhone")+iso(v("rPhone")),v("rLangs")&&t("mLangs")+v("rLangs"),v("rLic")&&t("mLic")+v("rLic"),v("rWeb")&&t("mWeb")+v("rWeb"),v("rNote")&&t("mNote")+v("rNote")].filter(Boolean).join("\n");
+  $("regText").textContent=txt;
+  save({name:v("rName"),trades:picked.join(","),tradesText:picked.map(k=>{const r=TRADES.find(x=>x[0]===k);return r?r[1]:k}).join("، "),area:v("rArea"),phone:v("rPhone"),langs:v("rLangs"),lic:v("rLic"),web:v("rWeb"),note:v("rNote")});
+  $("regSend").innerHTML=ADMINS.map(a=>`<a class="btn" href="${esc(wa(a.phone,txt))}">${esc(t("sendTo")+(L==="en"?a.en:a.ar))}</a>`).join("");
+  $("regOut").classList.add("on");$("regOut").scrollIntoView({block:"nearest"});
+});
+$("reqForm").addEventListener("submit",e=>{e.preventDefault();
+  const v=i=>$(i).value.trim(),w=WHEN.find(x=>x[0]===v("qWhen"));
+  const txt=[t("mReq"),t("mNeed")+tradeName(v("qTrade")),t("mArea")+areaName(v("qArea")),t("mWhen")+(w?(L==="en"?w[1]:w[0]):""),t("mDet")+v("qNote"),v("qPhone")&&t("mCon")+iso(v("qPhone")),t("mEnd")].filter(Boolean).join("\n");
+  $("reqText").textContent=txt;$("reqWa").href=wa("",txt);
+  $("reqOut").classList.add("on");$("reqOut").scrollIntoView({block:"nearest"});
+});
+function copy(btn,src){$(btn).addEventListener("click",async()=>{try{await navigator.clipboard.writeText($(src).textContent);$(btn).textContent=t("copied")}catch{$(btn).textContent=t("copyFail")}})}
+copy("regCopy","regText");copy("reqCopy","reqText");
+
+applyLang();
+load();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
